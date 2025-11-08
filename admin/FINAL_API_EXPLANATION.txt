@@ -1,0 +1,159 @@
+================================================================================
+WHATSAPP INVOICE API - FINAL FORMAT EXPLANATION
+================================================================================
+Date: October 29, 2025, 12:33 PM
+Status: ✅ CONFIRMED AND READY
+================================================================================
+
+API ENDPOINT:
+https://webhook.whatapi.in/webhook/68f3215c1b9845c02d3c29df
+
+TEMPLATE NAME:
+ramsir1
+
+================================================================================
+MESSAGE FORMAT EXPLANATION:
+================================================================================
+
+Format: ramsir1,{name},{date}
+
+IMPORTANT CLARIFICATION:
+------------------------
+In your API template "ramsir1", there are 2 variables:
+1. {name} = Customer name
+2. {date} = This variable receives the INVOICE LINK (not an actual date)
+
+So when we send:
+ramsir1,John Doe,https://yoursite.com/invoice.php?t=ABC123
+
+The API template interprets it as:
+- name = "John Doe"
+- date = "https://yoursite.com/invoice.php?t=ABC123"
+
+The variable is NAMED "date" in your template, but we're passing the 
+INVOICE LINK as its value.
+
+================================================================================
+EXAMPLE API CALL:
+================================================================================
+
+Full URL:
+---------
+https://webhook.whatapi.in/webhook/68f3215c1b9845c02d3c29df?number=919156602715&message=ramsir1,John%20Doe,https://yoursite.com/ITPL/public_invoice.php?t=ABC123
+
+Breakdown:
+----------
+Template: ramsir1
+Parameter 1 (name): John Doe
+Parameter 2 (date): https://yoursite.com/ITPL/public_invoice.php?t=ABC123
+                    ↑ This is the invoice link, passed to the 'date' variable
+
+================================================================================
+HOW IT WORKS:
+================================================================================
+
+1. Your API Template Setup:
+   Template Name: ramsir1
+   Variables: {name}, {date}
+   
+2. What We Send:
+   ramsir1,John Doe,https://yoursite.com/invoice_link
+   
+3. How Template Processes It:
+   {name} gets replaced with: John Doe
+   {date} gets replaced with: https://yoursite.com/invoice_link
+   
+4. Customer Receives:
+   Whatever message format you configured in the "ramsir1" template,
+   with {name} and {date} replaced by the values we sent.
+   The {date} variable will contain the clickable invoice link.
+
+================================================================================
+PHP CODE:
+================================================================================
+
+What the code does:
+-------------------
+$messageRaw = 'ramsir1,' . $customerName . ',' . $invoiceUrl;
+
+This creates:
+ramsir1,John Doe,https://yoursite.com/ITPL/public_invoice.php?t=ABC123
+        ↑         ↑
+        name      date (contains the invoice link)
+
+================================================================================
+FUNCTION USAGE:
+================================================================================
+
+Simple Call:
+------------
+<?php
+$result = sendWhatsAppInvoiceDirectLink('9156602715', 123);
+?>
+
+This will:
+1. Fetch customer name from database: "John Doe"
+2. Generate secure invoice link: "https://yoursite.com/invoice.php?t=ABC123"
+3. Send to API: ramsir1,John Doe,https://yoursite.com/invoice.php?t=ABC123
+4. API template "ramsir1" receives:
+   - {name} = "John Doe"
+   - {date} = "https://yoursite.com/invoice.php?t=ABC123"
+
+================================================================================
+WHAT CUSTOMER SEES:
+================================================================================
+
+The customer will see whatever message you configured in your "ramsir1" 
+template on the WhatsApp API provider's dashboard.
+
+Example template message might be:
+"Hi {name}, click here to view your invoice: {date}"
+
+Which becomes:
+"Hi John Doe, click here to view your invoice: https://yoursite.com/invoice.php?t=ABC123"
+
+The {date} variable displays as a clickable link.
+
+================================================================================
+KEY POINTS:
+================================================================================
+
+✓ Template name: ramsir1
+✓ 2 parameters: name, date
+✓ "date" parameter = invoice link (not an actual date)
+✓ Variable is NAMED "date" but CONTAINS the invoice link
+✓ System auto-fetches customer name from database
+✓ System auto-generates secure invoice link
+✓ Link is encrypted with token for security
+
+================================================================================
+TESTING:
+================================================================================
+
+Test Page:
+http://yoursite.com/ITPL/admin/test_new_invoice_api.php
+
+Send Invoice:
+http://yoursite.com/ITPL/admin/send_invoice_link.php
+
+Check Logs:
+/ITPL/admin/logs/whatsapp_send.log
+
+================================================================================
+SUMMARY:
+================================================================================
+
+API Call Format:
+https://webhook.whatapi.in/webhook/68f3215c1b9845c02d3c29df?number=91XXXXXXXXXX&message=ramsir1,CustomerName,InvoiceLink
+
+Where:
+- ramsir1 = Your template name
+- CustomerName = Fetched from database
+- InvoiceLink = Generated secure link (passed to the 'date' variable in template)
+
+The variable is called "date" in your template configuration, but we're 
+passing the invoice link as its value. This is intentional and correct.
+
+================================================================================
+STATUS: ✅ READY TO USE
+================================================================================

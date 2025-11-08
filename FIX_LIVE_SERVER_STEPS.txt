@@ -1,0 +1,168 @@
+========================================
+FIX INVOICE LINKS ON LIVE SERVER - STEP BY STEP
+========================================
+
+PROBLEM: Invoice link works on localhost but not on live server
+Link: http://localhost/ITPL/public_invoice.php?t=OTU0LtA1cLbx7tBl
+
+========================================
+STEP 1: EDIT CONFIG FILE
+========================================
+
+1. Open file: config_live.php
+
+2. Find this line (around line 17):
+   // define('WF_PUBLIC_BASE_URL', 'https://yourdomain.com/ITPL');
+
+3. Remove the // and change to YOUR domain:
+   
+   EXAMPLES:
+   
+   If your site is: https://c3salon.com/
+   define('WF_PUBLIC_BASE_URL', 'https://c3salon.com');
+   
+   If your site is: https://mysite.com/salon/
+   define('WF_PUBLIC_BASE_URL', 'https://mysite.com/salon');
+
+4. Save the file
+
+========================================
+STEP 2: UPLOAD FILES TO LIVE SERVER
+========================================
+
+Upload these files to your live server:
+
+✅ config_live.php (edited with your domain)
+✅ public_invoice.php (updated)
+✅ admin/whatsapp_functions.php (updated)
+✅ debug_invoice_link.php (for testing)
+
+========================================
+STEP 3: TEST ON LIVE SERVER
+========================================
+
+1. Visit: https://yourdomain.com/ITPL/debug_invoice_link.php
+   (Replace yourdomain.com with your actual domain)
+
+2. Check the results:
+   - All files found? ✅
+   - Functions loaded? ✅
+   - Token decodes? ✅
+   - Database connected? ✅
+
+3. Scroll to "Recent Invoices" section
+
+4. Click on the test links - they should work!
+
+========================================
+STEP 4: TEST WHATSAPP LINK
+========================================
+
+1. Copy one of the working links from debug page
+
+2. Send it via WhatsApp to yourself
+
+3. Click the link on your phone
+
+4. Invoice should open!
+
+========================================
+STEP 5: GENERATE NEW LINKS
+========================================
+
+After fixing, generate fresh links:
+
+1. Go to: admin/invoice_details.php?orderid=954
+
+2. Click "Send WhatsApp Bill"
+
+3. Customer will receive working link
+
+========================================
+WHAT WAS FIXED
+========================================
+
+✅ Added config_live.php for easy configuration
+✅ Updated whatsapp_functions.php to load config
+✅ Updated public_invoice.php to load config
+✅ Added better error messages
+✅ Created debug tool
+
+========================================
+TROUBLESHOOTING
+========================================
+
+Issue: Debug page shows errors
+Fix: Check file paths and permissions
+
+Issue: "File not found"
+Fix: Verify ITPL folder location on live server
+
+Issue: Database error
+Fix: Update db/db.php with live credentials
+
+Issue: Still getting "Invalid Link"
+Fix: 
+  1. Check config_live.php is uploaded
+  2. Verify domain is correct
+  3. Try generating new token on live server
+
+========================================
+QUICK TEST
+========================================
+
+Run this on live server:
+
+1. Visit: https://yourdomain.com/ITPL/debug_invoice_link.php
+
+2. Look for "6. Generate Test Tokens" section
+
+3. Click any test link
+
+4. If it works, you're done! ✅
+
+========================================
+NEED HELP?
+========================================
+
+If still not working:
+
+1. Screenshot debug_invoice_link.php results
+2. Check server error logs
+3. Verify config_live.php is uploaded
+4. Confirm domain in config_live.php is correct
+5. Test with fresh invoice ID
+
+========================================
+FILES MODIFIED
+========================================
+
+✅ config_live.php (NEW - edit this!)
+✅ admin/whatsapp_functions.php (loads config)
+✅ public_invoice.php (loads config)
+✅ debug_invoice_link.php (NEW - for testing)
+
+========================================
+AFTER FIXING
+========================================
+
+1. Test invoice links work
+2. Send test WhatsApp message
+3. Verify on mobile device
+4. Remove debug_invoice_link.php (optional)
+5. Set DEBUG_MODE to false in config_live.php
+
+========================================
+SUMMARY
+========================================
+
+The issue is that the base URL differs between localhost and live server.
+
+SOLUTION: Edit config_live.php with your live domain URL
+
+EXAMPLE:
+define('WF_PUBLIC_BASE_URL', 'https://c3salon.com');
+
+Then upload and test!
+
+========================================

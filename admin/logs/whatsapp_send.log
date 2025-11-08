@@ -1,0 +1,73 @@
+[2025-10-17 09:03:59] sendPDFBillWithFile invoiceId=945 mobile=937-0329233 http=200 error=none
+[2025-10-17 09:04:59] sendPDFBillWithFile invoiceId=945 mobile=937-0329233 http=200 error=none
+[2025-10-17 09:09:40] sendPDFBillWithFile invoiceId=945 mobile=937-0329233 http=200 error=none
+[2025-10-17 09:16:25] sendPDFBillWithFile invoiceId=945 mobile=937-0329233 http=200 error=none
+[2025-10-17 09:19:11] sendPDFBillWithFile invoiceId=946 mobile=9370329233 http=200 error=none
+[2025-10-17 09:26:57] sendPDFBillWithFile invoiceId=946 mobile=9370329233 http=200 error=none
+[2025-10-17 09:28:56] invoice_link redirect target=http://127.0.0.1/ITPL/admin/generate_invoice_pdf.php?orderid=946
+[2025-10-17 09:29:02] invoice_link redirect target=http://127.0.0.1/ITPL/admin/generate_invoice_pdf.php?orderid=946
+[2025-10-17 09:29:25] invoice_link redirect target=http://127.0.0.1/ITPL/admin/generate_invoice_pdf.php?orderid=946
+[2025-10-17 11:19:22] sendPDFBillWithFile invoiceId=947 mobile=7058779785 http=200 error=none
+[2025-10-29 07:28:25] sendWhatsAppInvoiceDirectLink invoiceId=946 mobile=9175514916 url=http://127.0.0.1/ITPL/public_invoice.php?t=OTQ2Lk4qHu991ZeM
+[2025-10-29 07:28:27] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-10-29 08:11:44] sendWhatsAppInvoiceDirectLink invoiceId=947 mobile=7058779785 name=shivani jadhav date=2025-10-17 00:00:00
+[2025-10-29 08:11:45] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-10-29 08:23:26] sendWhatsAppInvoiceDirectLink invoiceId=947 mobile=7058779785 name=shivani jadhav date=2025-10-17 00:00:00
+[2025-10-29 08:23:27] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-10-29 08:23:32] sendWhatsAppInvoiceDirectLink invoiceId=947 mobile=7058779785 name=shivani jadhav date=2025-10-17 00:00:00
+[2025-10-29 08:23:32] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-10-29 08:24:14] sendWhatsAppInvoiceDirectLink invoiceId=947 mobile=7058779785 name=shivani jadhav date=2025-10-17 00:00:00
+[2025-10-29 08:24:15] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-10-29 08:26:48] sendWhatsAppInvoiceDirectLink invoiceId=947 mobile=7058779785 name=shivani jadhav date=2025-10-17 00:00:00
+[2025-10-29 08:26:49] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-10-29 08:28:10] sendPDFBillWithFile invoiceId=948 mobile=9175514916 http=200 error=none
+[2025-10-29 08:28:10] sendWhatsAppInvoiceDirectLink invoiceId=948 mobile=9175514916 name=Khabale date=2025-10-29 00:00:00
+[2025-10-29 08:28:11] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-11-01 13:08:03] sendWhatsAppMessage: type=loyaltycardpromo mobile=9175514916 name=Test Customer
+[2025-11-01 13:08:03] sendWhatsAppMessage result: http=200 error=none
+[2025-11-01 13:09:06] sendWhatsAppMessage: type=birthdaywish mobile=9370329233 name=Test Customer
+[2025-11-01 13:09:07] sendWhatsAppMessage result: http=200 error=none
+[2025-11-01 13:19:54] sendPDFBillWithFile invoiceId=949 mobile=9175514916 http=200 error=none
+[2025-11-01 13:19:54] sendWhatsAppInvoiceDirectLink invoiceId=949 mobile=9175514916 name=Khabale date=2025-11-06 00:00:00
+[2025-11-01 13:19:57] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-11-01 14:24:29] sendPDFBillWithFile invoiceId=950 mobile=9175514916 http=200 error=none
+[2025-11-01 14:24:29] sendWhatsAppInvoiceDirectLink invoiceId=950 mobile=9175514916 name=Khabale date=2025-11-01 00:00:00
+[2025-11-01 14:24:30] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-11-04 14:36:15] sendWhatsAppMessage: type=appointmentreminder mobile=7058779785 name=shivani jadhav
+[2025-11-04 14:36:16] sendWhatsAppMessage result: http=200 error=none
+[2025-11-04 15:07:35] sendWhatsAppMessage: type=loyaltycardpromo mobile=7058779785 name=shivani jadhav
+[2025-11-04 15:07:36] sendWhatsAppMessage result: http=200 error=none
+[2025-11-06 05:56:37] sendWhatsAppMessage: type=loyaltycardpromo mobile=9175514916 name=Khabale
+[2025-11-06 05:56:37] sendWhatsAppMessage result: http=200 error=none
+[2025-11-07 05:27:16] sendWhatsAppMessage: type=loyaltycardpromo mobile=9175514916 name=Khabale
+[2025-11-07 05:27:17] sendWhatsAppMessage result: http=200 error=none
+[2025-11-07 05:27:53] sendPDFBillWithFile invoiceId=951 mobile=9175514916 http=200 error=none
+[2025-11-07 05:27:53] sendWhatsAppInvoiceDirectLink invoiceId=951 mobile=9175514916 name=Khabale date=2025-11-07 00:00:00
+[2025-11-07 05:27:54] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-11-07 05:46:34] sendPDFBillWithFile invoiceId=952 mobile=9175514916 http=200 error=none
+[2025-11-07 05:46:34] sendWhatsAppInvoiceDirectLink invoiceId=952 mobile=9175514916 name=Khabale date=2025-11-07 00:00:00
+[2025-11-07 05:46:34] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-11-07 05:51:10] sendPDFBillWithFile invoiceId=952 mobile=9175514916 http=200 error=none
+[2025-11-07 05:51:10] sendWhatsAppInvoiceDirectLink invoiceId=952 mobile=9175514916 name=Khabale date=2025-11-07 00:00:00
+[2025-11-07 05:51:11] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-11-07 05:51:55] sendPDFBillWithFile invoiceId=953 mobile=9175514916 http=200 error=none
+[2025-11-07 05:51:55] sendWhatsAppInvoiceDirectLink invoiceId=953 mobile=9175514916 name=Khabale date=2025-11-07 00:00:00
+[2025-11-07 05:51:56] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-11-07 05:57:17] sendPDFBillWithFile invoiceId=954 mobile=9175514916 http=200 error=none
+[2025-11-07 05:57:17] sendWhatsAppInvoiceDirectLink invoiceId=954 mobile=9175514916 name=Khabale date=2025-11-07 00:00:00
+[2025-11-07 05:57:17] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-11-07 06:00:31] sendPDFBillWithFile invoiceId=954 mobile=9175514916 http=200 error=none
+[2025-11-07 06:00:31] sendWhatsAppInvoiceDirectLink invoiceId=954 mobile=9175514916 name=Khabale date=2025-11-07 00:00:00
+[2025-11-07 06:00:34] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-11-07 06:01:16] sendPDFBillWithFile invoiceId=955 mobile=9175514916 http=200 error=none
+[2025-11-07 06:01:16] sendWhatsAppInvoiceDirectLink invoiceId=955 mobile=9175514916 name=Khabale date=2025-11-07 00:00:00
+[2025-11-07 06:01:17] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-11-08 06:01:30] sendPDFBillWithFile invoiceId=955 mobile=9175514916 http=200 error=none
+[2025-11-08 06:01:30] sendWhatsAppInvoiceDirectLink invoiceId=955 mobile=9175514916 name=Khabale date=2025-11-07 00:00:00
+[2025-11-08 06:01:31] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-11-08 06:01:59] sendPDFBillWithFile invoiceId=957 mobile=9175514916 http=200 error=none
+[2025-11-08 06:01:59] sendWhatsAppInvoiceDirectLink invoiceId=957 mobile=9175514916 name=Khabale date=2025-11-08 00:00:00
+[2025-11-08 06:01:59] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+[2025-11-08 06:16:51] sendPDFBillWithFile invoiceId=957 mobile=9175514916 http=200 error=none
+[2025-11-08 06:16:51] sendWhatsAppInvoiceDirectLink invoiceId=957 mobile=9175514916 name=Khabale date=2025-11-08 00:00:00
+[2025-11-08 06:16:51] sendWhatsAppInvoiceDirectLink result: http=200 error=none

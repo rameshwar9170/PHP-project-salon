@@ -1,0 +1,115 @@
+================================================================================
+WHATSAPP PDF BILL - QUICK START GUIDE
+================================================================================
+
+WHAT WAS IMPLEMENTED:
+--------------------
+✓ PDF invoice generator (generate_invoice_pdf.php)
+✓ WhatsApp bill sending function (sendPDFBill)
+✓ Automatic bill sending after invoice creation
+✓ Manual "Send WhatsApp Bill" button on invoice details page
+✓ Test page for debugging (test_whatsapp_bill.php)
+
+HOW TO USE:
+-----------
+
+1. CREATE INVOICE (Automatic Send)
+   - Go to: admin/invoice.php
+   - Fill in customer and service details
+   - Click "Submit Invoice"
+   - WhatsApp bill is sent automatically
+   - You'll be redirected to invoice details
+
+2. RESEND BILL (Manual Send)
+   - Go to: admin/invoice_details.php?orderid={invoice_id}
+   - Click "Send WhatsApp Bill" button
+   - Bill will be sent via WhatsApp
+
+3. VIEW PDF
+   - Go to: admin/invoice_details.php?orderid={invoice_id}
+   - Click "View PDF" button
+   - PDF opens in new tab
+
+4. TEST INTEGRATION
+   - Go to: admin/test_whatsapp_bill.php
+   - Check API response
+   - Test with recent invoices
+
+IMPORTANT URLS:
+--------------
+Invoice Creation: http://localhost/ITPL/admin/invoice.php
+Invoice Details:  http://localhost/ITPL/admin/invoice_details.php?orderid=1
+PDF Generator:    http://localhost/ITPL/admin/generate_invoice_pdf.php?orderid=1
+Test Page:        http://localhost/ITPL/admin/test_whatsapp_bill.php
+
+WHATSAPP API DETAILS:
+--------------------
+Endpoint: https://webhook.whatapi.in/webhook/68e0f17a1b9845c02d3360cf
+Format:   ?number=91{mobile}&message=pdfbill,{name},{invoiceId}
+Example:  ?number=918421980796&message=pdfbill,John%20Doe,123
+
+⚠️ CRITICAL REQUIREMENT:
+-----------------------
+You MUST contact your WhatsApp API provider (webhook.whatapi.in) and ask them to:
+
+1. Configure the "pdfbill" template
+2. Enable PDF attachment support
+3. Set up dynamic PDF URL parameter
+
+Without this configuration, the API will be called but the PDF won't be attached.
+
+See API_PROVIDER_REQUEST.txt for the exact message to send to your provider.
+
+TESTING CHECKLIST:
+-----------------
+□ Test PDF generation (open generate_invoice_pdf.php?orderid=1)
+□ Test WhatsApp API (open test_whatsapp_bill.php)
+□ Create test invoice and check if WhatsApp is sent
+□ Test manual send from invoice details page
+□ Verify customer receives WhatsApp message
+□ Check if PDF is attached to WhatsApp message
+
+TROUBLESHOOTING:
+---------------
+Problem: API returns 200 but no WhatsApp received
+Solution: Contact API provider to configure template
+
+Problem: PDF shows blank page
+Solution: Check if invoice ID exists in database
+
+Problem: Mobile number error
+Solution: Ensure mobile is 10 digits (91 is added automatically)
+
+Problem: Function not found error
+Solution: Make sure whatsapp_functions.php is included
+
+FILES MODIFIED:
+--------------
+✓ admin/invoice.php (added auto-send)
+✓ admin/invoice_details.php (added send button)
+✓ admin/whatsapp_functions.php (added sendPDFBill function)
+
+FILES CREATED:
+-------------
+✓ admin/generate_invoice_pdf.php (PDF generator)
+✓ admin/test_whatsapp_bill.php (test page)
+✓ admin/WHATSAPP_BILL_IMPLEMENTATION.md (documentation)
+✓ admin/QUICK_START_GUIDE.txt (this file)
+
+NEXT STEPS:
+----------
+1. Test the PDF generator with an existing invoice
+2. Test the WhatsApp API using test_whatsapp_bill.php
+3. Contact your API provider with the request in API_PROVIDER_REQUEST.txt
+4. Create a test invoice and verify WhatsApp is sent
+5. Check with a real customer to confirm they receive the bill
+
+SUPPORT:
+--------
+For issues:
+1. Check test_whatsapp_bill.php for diagnostics
+2. Review WHATSAPP_BILL_IMPLEMENTATION.md for details
+3. Check browser console for JavaScript errors
+4. Review PHP error logs
+
+================================================================================

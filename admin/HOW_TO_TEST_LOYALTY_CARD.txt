@@ -1,0 +1,166 @@
+================================================================================
+HOW TO TEST LOYALTY CARD WHATSAPP MESSAGE
+================================================================================
+
+📱 LOYALTY CARD API DETAILS
+================================================================================
+API Endpoint: https://webhook.whatapi.in/webhook/68e0e5d51b9845c02d335132
+Message Type: loyaltycardpromo
+Format: ?number=91{mobile}&message=loyaltycardpromo,name={customerName}
+
+
+🧪 METHOD 1: DEDICATED TEST PAGE (RECOMMENDED)
+================================================================================
+1. Open your browser
+2. Go to: http://localhost/ITPL/admin/test_loyalty_card.php
+3. Fill in the form:
+   - Customer Name: Enter any name (e.g., "Test Customer")
+   - Mobile Number: Enter 10-digit number (e.g., 7020181674)
+   - Message Type: Select "Loyalty Card Promo"
+4. Click "Send Test Message"
+5. Check the result on the page
+
+✅ Advantages:
+   - Easy to use
+   - Shows API response
+   - Can test with recent customers
+   - No need to navigate dashboard
+
+
+🎯 METHOD 2: FROM DASHBOARD
+================================================================================
+1. Open: http://localhost/ITPL/admin/dashboard.php
+2. Scroll to "Today's Appointments" section
+3. Find any appointment
+4. Click the "Send Reminder" button (📧 icon)
+5. Alert will show if message sent successfully
+
+✅ Advantages:
+   - Real customer data
+   - Integrated with appointments
+   - Production-like testing
+
+
+📊 METHOD 3: QUICK MESSAGE FEATURE
+================================================================================
+1. Open: http://localhost/ITPL/admin/dashboard.php
+2. Find "Quick Message to Customer" section
+3. Enter customer details:
+   - Customer ID or Mobile
+   - Select Template: "Loyalty Card Promo"
+4. Click "Send Message"
+
+✅ Advantages:
+   - Quick one-click send
+   - Multiple template options
+
+
+🔄 METHOD 4: BULK MESSAGING
+================================================================================
+1. Open: http://localhost/ITPL/admin/dashboard.php
+2. Find "Bulk WhatsApp Messages" section
+3. Select:
+   - Message Type: "Loyalty Card Promo"
+   - Target Group: Choose customer group
+4. Click "Send Bulk Messages"
+
+✅ Advantages:
+   - Send to multiple customers
+   - Automated customer selection
+
+
+📝 WHAT TO CHECK
+================================================================================
+After sending a test message, verify:
+
+1. ✅ Success Message
+   - Page shows "Success!" or "Reminder sent successfully"
+   
+2. ✅ API Response
+   - HTTP Status: 200
+   - Response body (if shown)
+   
+3. ✅ WhatsApp Delivery
+   - Check the mobile number
+   - Message should arrive within 1-2 minutes
+   - Message should contain customer name
+
+4. ✅ Message Content
+   - Verify the loyalty card promo message
+   - Check if customer name is personalized
+
+
+🐛 TROUBLESHOOTING
+================================================================================
+
+Problem: "Failed to send message"
+Solution:
+   - Check internet connection
+   - Verify API endpoint is correct
+   - Check mobile number format (10 digits)
+   - Test API directly in browser
+
+Problem: "No response from API"
+Solution:
+   - Check if XAMPP is running
+   - Verify PHP cURL is enabled
+   - Check firewall settings
+
+Problem: "Message sent but not received"
+Solution:
+   - Verify mobile number is correct
+   - Check WhatsApp API account status
+   - Wait 2-3 minutes for delivery
+   - Check API webhook logs
+
+
+📞 TEST MOBILE NUMBERS
+================================================================================
+Default Test Number: 7020181674
+(You can change this in the test form)
+
+To test with your own number:
+1. Enter your 10-digit mobile number
+2. Make sure WhatsApp is installed on that number
+3. Send test message
+4. Check WhatsApp for delivery
+
+
+🔗 QUICK LINKS
+================================================================================
+Test Page:     http://localhost/ITPL/admin/test_loyalty_card.php
+Dashboard:     http://localhost/ITPL/admin/dashboard.php
+Functions:     C:\xampp\htdocs\ITPL\admin\whatsapp_functions.php
+
+
+💡 TIPS
+================================================================================
+1. Always test with your own number first
+2. Check API response for errors
+3. Use recent customers for realistic testing
+4. Test different message types
+5. Verify customer name appears correctly in message
+
+
+📋 MESSAGE TYPES AVAILABLE
+================================================================================
+1. loyaltycardpromo     - Loyalty Card Promotion
+2. appointmentreminder  - Appointment Reminder
+3. specialoffer         - Special Offer
+4. birthdaywish         - Birthday Wishes
+5. thankyou             - Thank You Message
+
+
+✅ EXPECTED RESULTS
+================================================================================
+When test is successful, you should see:
+- Green success message on page
+- "Reminder sent successfully via WhatsApp API!" alert
+- HTTP 200 status code
+- WhatsApp message delivered to mobile within 1-2 minutes
+- Message contains personalized customer name
+
+
+================================================================================
+For more help, check: whatsapp_functions.php
+================================================================================

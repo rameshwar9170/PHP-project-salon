@@ -1,0 +1,27 @@
+[2025-10-08 15:42:18] Scheduler started
+[2025-10-08 15:42:18] Starting birthday check process
+[2025-10-08 15:42:22] Birthday check completed. Total: 0, Success: 0, Failures: 0
+[2025-10-08 15:42:22] Scheduler finished
+[2025-10-08 16:18:57] Scheduler started
+[2025-10-08 16:18:57] Not the right time for birthday check. Current time: 16:18
+[2025-10-08 16:31:08] Scheduler started
+[2025-10-08 16:31:08] Starting birthday check process
+[2025-10-08 16:31:12] Birthday check completed. Total: 0, Success: 0, Failures: 0
+[2025-10-08 16:31:12] Scheduler finished
+[2025-10-08 16:32:27] Scheduler started
+[2025-10-08 16:32:27] Starting birthday check process
+[2025-10-08 16:32:32] Birthday check completed. Total: 0, Success: 0, Failures: 0
+[2025-10-08 16:32:32] Scheduler finished
+[2025-10-08 16:58:47] Scheduler started
+[2025-10-08 16:58:47] Starting employee birthday check process
+[2025-10-08 16:58:50] SUCCESS: Birthday message sent to Demo Employee (9175514916)
+[2025-10-08 16:58:50] Employee birthday check completed. Total: 1, Success: 1, Failures: 0
+[2025-10-08 16:58:50] Scheduler finished
+[2025-10-08 17:09:02] Scheduler started
+[2025-10-08 17:09:02] Starting employee birthday check process
+[2025-10-08 17:09:02] Employee birthday check completed. Total: 0, Success: 0, Failures: 0
+[2025-10-08 17:09:02] Scheduler finished
+[2025-10-10 18:29:49] Scheduler started
+[2025-10-10 18:29:49] Starting employee birthday check process
+[2025-10-10 18:29:49] Employee birthday check completed. Total: 0, Success: 0, Failures: 0
+[2025-10-10 18:29:49] Scheduler finished

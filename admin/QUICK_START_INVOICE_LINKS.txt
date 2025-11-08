@@ -1,0 +1,116 @@
+================================================================================
+QUICK START GUIDE - Send Invoice Links via WhatsApp
+================================================================================
+
+📱 HOW TO SEND INVOICE LINK TO CUSTOMER:
+
+Step 1: Open the Invoice Link Sender
+   URL: http://yoursite.com/ITPL/admin/send_invoice_link.php
+
+Step 2: Find the Invoice
+   - Recent invoices are listed in the table
+   - Shows: Invoice #, Customer Name, Mobile, Amount, Date
+
+Step 3: Send the Link
+   - Click "Send Link" button next to the invoice
+   - Verify customer details in popup
+   - Click "Send WhatsApp Link"
+   - Done! Customer receives link immediately
+
+Step 4: Customer Experience
+   - Customer gets WhatsApp message with link
+   - Clicks link → Opens beautiful invoice page
+   - Can download PDF or print directly
+   - No login required!
+
+================================================================================
+WHAT THE CUSTOMER SEES:
+================================================================================
+
+1. WhatsApp Message:
+   "Your invoice link: http://yoursite.com/ITPL/public_invoice.php?t=ABC123XYZ"
+
+2. Invoice Page:
+   - Professional design with company logo
+   - All invoice details (services, products, totals)
+   - Download PDF button
+   - Print button
+   - Mobile-friendly
+
+3. Download:
+   - Click "Download PDF"
+   - Browser opens print dialog
+   - Choose "Save as PDF"
+   - Done!
+
+================================================================================
+IMPORTANT FEATURES:
+================================================================================
+
+✅ SECURE:
+   - Invoice ID is encrypted in the link
+   - Cannot be guessed or hacked
+   - Safe to share via WhatsApp
+
+✅ EASY:
+   - One click to send
+   - No customer login needed
+   - Works on all devices
+
+✅ PROFESSIONAL:
+   - Beautiful invoice design
+   - Company branding
+   - Clean and modern
+
+✅ TRACKED:
+   - All sends are logged
+   - Can see success/failure
+   - Check logs at: admin/logs/whatsapp_send.log
+
+================================================================================
+QUICK TIPS:
+================================================================================
+
+💡 Before Sending:
+   - Verify customer has valid mobile number
+   - Preview invoice by clicking "View" button
+   - Make sure invoice is complete
+
+💡 After Sending:
+   - Check for success message
+   - Customer should receive within seconds
+   - If failed, check mobile number format
+
+💡 Troubleshooting:
+   - Mobile must be 10 digits (without country code)
+   - System adds +91 automatically
+   - Check logs if message fails
+
+================================================================================
+ACCESS POINTS:
+================================================================================
+
+Admin Interface:
+   /ITPL/admin/send_invoice_link.php
+
+Public Invoice Page:
+   /ITPL/public_invoice.php?t={token}
+
+Logs:
+   /ITPL/admin/logs/whatsapp_send.log
+
+Documentation:
+   /ITPL/INVOICE_LINK_SETUP.md
+
+================================================================================
+NEED HELP?
+================================================================================
+
+1. Check the logs: admin/logs/whatsapp_send.log
+2. Test with your own mobile first
+3. Verify WhatsApp API is working
+4. Contact: +91 7798001238
+
+================================================================================
+STATUS: ✅ READY TO USE
+================================================================================

@@ -1,0 +1,116 @@
+================================================================================
+REQUEST TO WHATSAPP API PROVIDER (webhook.whatapi.in)
+================================================================================
+
+TO: webhook.whatapi.in Support Team
+FROM: C3 Unisex Salon
+WEBHOOK ID: 68e0f17a1b9845c02d3360cf
+
+SUBJECT: Configure "pdfbill" Template to Use Dynamic PDF URL
+================================================================================
+
+Dear Support Team,
+
+I am currently using your WhatsApp API with the following configuration:
+
+Current API Call:
+https://webhook.whatapi.in/webhook/68e0f17a1b9845c02d3360cf?number=91{mobile}&message=pdfbill,{name}
+
+CURRENT ISSUE:
+--------------
+The "pdfbill" keyword is currently sending a PREDEFINED PDF template that is 
+stored on your server. However, I need to send DYNAMIC invoice PDFs that are 
+generated from my application.
+
+WHAT I NEED:
+------------
+Please configure the "pdfbill" template to accept a dynamic PDF URL parameter 
+so that I can send different invoice PDFs for each customer.
+
+REQUESTED FORMAT:
+-----------------
+Option 1 (Preferred - pdf_url parameter):
+https://webhook.whatapi.in/webhook/68e0f17a1b9845c02d3360cf?number=91{mobile}&message=pdfbill,{name}&pdf_url={my_invoice_pdf_url}
+
+Option 2 (PDF URL in message):
+https://webhook.whatapi.in/webhook/68e0f17a1b9845c02d3360cf?number=91{mobile}&message=pdfbill,{name},{pdf_url}
+
+Option 3 (file parameter):
+https://webhook.whatapi.in/webhook/68e0f17a1b9845c02d3360cf?number=91{mobile}&message=pdfbill,{name}&file={my_invoice_pdf_url}
+
+Option 4 (attachment parameter):
+https://webhook.whatapi.in/webhook/68e0f17a1b9845c02d3360cf?number=91{mobile}&message=pdfbill,{name}&attachment={my_invoice_pdf_url}
+
+EXAMPLE USAGE:
+--------------
+When I call:
+https://webhook.whatapi.in/webhook/68e0f17a1b9845c02d3360cf?number=919876543210&message=pdfbill,John%20Doe&pdf_url=https://mysite.com/invoice.pdf
+
+Expected Result:
+- Customer "John Doe" receives WhatsApp message
+- Message contains the PDF from: https://mysite.com/invoice.pdf
+- NOT the predefined template currently stored on your server
+
+MY INVOICE PDF URLS:
+--------------------
+Format: http://mysite.com/ITPL/admin/generate_invoice_pdf.php?orderid={invoice_id}
+Example: http://mysite.com/ITPL/admin/generate_invoice_pdf.php?orderid=123
+
+These URLs generate dynamic invoice PDFs that can be:
+- Viewed in browser
+- Printed as PDF
+- Downloaded
+
+ALTERNATIVE SOLUTION:
+---------------------
+If the above is not possible, please provide:
+
+1. A different API endpoint for sending document/PDF files
+2. Documentation on how to send custom PDF documents
+3. API format for uploading PDF from URL
+
+BUSINESS REQUIREMENT:
+---------------------
+We need to send invoice PDFs to customers after they complete their salon 
+services. Each invoice is unique and contains:
+- Customer name and details
+- Services provided
+- Products purchased
+- Total amount paid
+- Invoice number
+
+We cannot use a predefined template as each invoice is different.
+
+URGENCY:
+--------
+This is required for our billing system. Please provide a solution or 
+alternative API endpoint as soon as possible.
+
+CONTACT INFORMATION:
+--------------------
+Business: C3 Unisex Salon
+Phone: +91 7798001238, +91 7796973115
+Email: [Your email]
+
+Thank you for your assistance.
+
+================================================================================
+TECHNICAL DETAILS FOR API PROVIDER
+================================================================================
+
+Current Webhook: 68e0f17a1b9845c02d3360cf
+Current Template: pdfbill
+
+Request: 
+- Keep the template name "pdfbill"
+- Add support for dynamic PDF URL parameter
+- Fetch PDF from provided URL and send to customer
+- Maintain customer name personalization
+
+Expected Behavior:
+1. API receives: message=pdfbill,{name}&pdf_url={url}
+2. System fetches PDF from {url}
+3. System sends PDF to customer via WhatsApp
+4. Customer name {name} is used in message caption/text
+
+================================================================================

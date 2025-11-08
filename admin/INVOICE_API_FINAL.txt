@@ -1,0 +1,135 @@
+================================================================================
+INVOICE WHATSAPP API - FINAL CONFIGURATION
+================================================================================
+Date: October 29, 2025, 12:50 PM
+Status: ✅ READY TO USE
+================================================================================
+
+API ENDPOINT:
+https://webhook.whatapi.in/webhook/68f0820a1b9845c02d3afbd7
+
+TEMPLATE:
+ram
+
+MESSAGE FORMAT:
+ram,{customer_name},{invoice_link}
+
+================================================================================
+EXAMPLE API CALL:
+================================================================================
+
+https://webhook.whatapi.in/webhook/68f0820a1b9845c02d3afbd7?number=919175514916&message=ram,John Doe,https://yoursite.com/ITPL/public_invoice.php?t=ABC123
+
+Parameters:
+-----------
+- number: 919175514916 (with country code 91)
+- message: ram,John Doe,https://yoursite.com/ITPL/public_invoice.php?t=ABC123
+
+Template Variables:
+-------------------
+1. ram = Template name
+2. John Doe = Customer name
+3. https://... = Invoice link
+
+================================================================================
+PHP USAGE:
+================================================================================
+
+Simple Call:
+------------
+<?php
+$result = sendWhatsAppInvoiceDirectLink('9175514916', 123);
+
+if ($result['success']) {
+    echo "✓ Invoice link sent successfully!";
+}
+?>
+
+The system will:
+1. Fetch customer name from database
+2. Generate secure invoice link
+3. Send: ram,CustomerName,InvoiceLink
+4. Log the transaction
+
+================================================================================
+WHAT GETS SENT:
+================================================================================
+
+Format: ram,{name},{link}
+
+Example:
+ram,John Doe,https://yoursite.com/ITPL/public_invoice.php?t=MTIzLmFiY2RlZg
+
+The "ram" template on your WhatsApp API will format this message and 
+send it to the customer with the invoice link.
+
+================================================================================
+CUSTOMER EXPERIENCE:
+================================================================================
+
+1. Customer receives WhatsApp message (formatted by "ram" template)
+2. Message contains their name and invoice link
+3. Customer clicks link
+4. Opens beautiful invoice page
+5. Can download PDF or print
+
+================================================================================
+TESTING:
+================================================================================
+
+Test Page:
+http://localhost/ITPL/admin/test_new_invoice_api.php
+
+Send Invoice:
+http://localhost/ITPL/admin/send_invoice_link.php
+
+Check Logs:
+/ITPL/admin/logs/whatsapp_send.log
+
+================================================================================
+UPDATED FILES:
+================================================================================
+
+1. /ITPL/admin/whatsapp_functions.php
+   - sendWhatsAppInvoiceDirectLink() - Updated
+   - sendWhatsAppInvoiceLink() - Updated
+   - API endpoint: 68f0820a1b9845c02d3afbd7
+   - Template: ram
+   - Format: ram,name,link
+
+2. /ITPL/admin/test_new_invoice_api.php
+   - Updated with correct API details
+   - Shows message preview
+   - Allows testing
+
+3. /ITPL/admin/send_invoice_link.php
+   - Ready to use
+   - One-click sending
+   - No changes needed
+
+================================================================================
+FEATURES:
+================================================================================
+
+✓ Secure encrypted invoice links
+✓ Auto-fetch customer name from database
+✓ One-click sending from admin
+✓ Beautiful public invoice page
+✓ PDF download functionality
+✓ Mobile-friendly design
+✓ Automatic logging
+✓ Error handling
+
+================================================================================
+READY TO USE!
+================================================================================
+
+Your invoice WhatsApp API is configured and ready.
+
+Next Steps:
+1. Test: Open test_new_invoice_api.php
+2. Send: Use send_invoice_link.php
+3. Verify: Check customer receives message
+4. Confirm: Customer can open and download invoice
+
+================================================================================

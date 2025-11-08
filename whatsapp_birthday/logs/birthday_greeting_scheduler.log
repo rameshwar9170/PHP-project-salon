@@ -1,0 +1,12 @@
+[2025-10-08 18:40:33] Birthday Greeting Scheduler started
+[2025-10-08 18:40:33] Starting birthday GREETING messages for today's birthdays
+[2025-10-08 18:40:45] SUCCESS: Birthday GREETING sent to Demo Employee (9175514916) - Type: employee - Birthday today
+[2025-10-08 18:40:45] SUCCESS: Birthday GREETING sent to rameshwar (919175514916) - Type: employee - Birthday today
+[2025-10-08 18:40:45] SUCCESS: Birthday GREETING sent to vinayak hiremath (9326426499) - Type: customer - Birthday today
+[2025-10-08 18:40:45] SUCCESS: Birthday GREETING sent to roma patole (9923152572) - Type: customer - Birthday today
+[2025-10-08 18:40:45] SUCCESS: Birthday GREETING sent to payal sargar (8999225647) - Type: customer - Birthday today
+[2025-10-08 18:40:45] SUCCESS: Birthday GREETING sent to kalyani powar (7798776401) - Type: customer - Birthday today
+[2025-10-08 18:40:45] SUCCESS: Birthday GREETING sent to ashitosh hawal (9637180606) - Type: customer - Birthday today
+[2025-10-08 18:40:45] SUCCESS: Birthday GREETING sent to sahil makhiijani (8446315088) - Type: customer - Birthday today
+[2025-10-08 18:40:45] Birthday GREETING completed. Total: 8, Success: 8, Failures: 0
+[2025-10-08 18:40:45] Birthday Greeting Scheduler finished

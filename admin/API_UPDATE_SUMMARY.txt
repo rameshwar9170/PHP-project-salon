@@ -1,0 +1,235 @@
+================================================================================
+WHATSAPP API UPDATE SUMMARY
+================================================================================
+Date: October 29, 2025
+Update: New Invoice Link API with Customer Name and Date
+================================================================================
+
+NEW API ENDPOINT:
+-----------------
+https://webhook.whatapi.in/webhook/68f3215c1b9845c02d3c29df
+
+OLD API ENDPOINT (Replaced):
+----------------------------
+https://webhook.whatapi.in/webhook/68f0820a1b9845c02d3afbd7
+
+================================================================================
+NEW MESSAGE FORMAT:
+================================================================================
+
+Template: ramsir1
+
+Format: ramsir1,{customer_name},{invoice_date},{invoice_link}
+
+Example:
+--------
+?number=919156602715&message=ramsir1,John Doe,29-Oct-2025,https://yoursite.com/ITPL/public_invoice.php?t=ABC123
+
+Parameters:
+-----------
+1. Template: ramsir1 (fixed)
+2. Customer Name: Fetched from database (customer_master.full_name)
+3. Invoice Date: Fetched from database (invoice.adddate) - Formatted as d-M-Y
+4. Invoice Link: Secure encrypted link to public_invoice.php
+
+================================================================================
+UPDATED FUNCTIONS:
+================================================================================
+
+1. sendWhatsAppInvoiceDirectLink($mobile, $invoiceId, $customerName = '', $invoiceDate = '')
+   - Automatically fetches customer name and date from database if not provided
+   - Uses new API endpoint
+   - Message format: ramsir1,name,date,link
+
+2. sendWhatsAppInvoiceLink($mobile, $customerName, $invoiceId, $invoiceDate = '')
+   - Automatically fetches invoice date from database if not provided
+   - Uses new API endpoint
+   - Message format: ramsir1,name,date,link
+
+================================================================================
+AUTOMATIC DATA FETCHING:
+================================================================================
+
+The system now automatically:
+✓ Fetches customer name from customer_master table
+✓ Fetches invoice date from invoice table
+✓ Formats date as: d-M-Y (e.g., 29-Oct-2025)
+✓ Generates secure encrypted invoice link
+✓ Logs all details for debugging
+
+You don't need to manually provide name and date - the system handles it!
+
+================================================================================
+EXAMPLE USAGE:
+================================================================================
+
+Simple Usage (Recommended):
+---------------------------
+<?php
+// Just provide mobile and invoice ID
+$result = sendWhatsAppInvoiceDirectLink('9156602715', 123);
+
+if ($result['success']) {
+    echo "Sent to: " . $result['customer_name'];
+    echo "Date: " . $result['invoice_date'];
+    echo "Link: " . $result['invoice_url'];
+}
+?>
+
+Advanced Usage (Optional):
+---------------------------
+<?php
+// Provide all parameters manually
+$result = sendWhatsAppInvoiceDirectLink(
+    '9156602715',           // mobile
+    123,                    // invoice ID
+    'John Doe',            // customer name (optional)
+    '2025-10-29'           // invoice date (optional)
+);
+?>
+
+================================================================================
+WHAT CUSTOMER RECEIVES:
+================================================================================
+
+WhatsApp Message will contain:
+- Template: ramsir1
+- Customer Name: John Doe
+- Invoice Date: 29-Oct-2025
+- Clickable Link: https://yoursite.com/ITPL/public_invoice.php?t=ENCRYPTED_TOKEN
+
+Customer clicks link → Opens beautiful invoice page → Can download PDF
+
+================================================================================
+TESTING:
+================================================================================
+
+Test Page Available:
+http://yoursite.com/ITPL/admin/test_new_invoice_api.php
+
+This page will:
+✓ Show the new API format
+✓ Display a sample invoice
+✓ Preview the exact message that will be sent
+✓ Allow you to send a test message
+✓ Show success/error results
+
+================================================================================
+ADMIN INTERFACE:
+================================================================================
+
+Send Invoice Links:
+http://yoursite.com/ITPL/admin/send_invoice_link.php
+
+Features:
+✓ List all recent invoices
+✓ One-click send to customer
+✓ Automatically uses new API format
+✓ Shows success/error notifications
+✓ No manual data entry needed
+
+================================================================================
+LOGGING:
+================================================================================
+
+All WhatsApp sends are logged to:
+/ITPL/admin/logs/whatsapp_send.log
+
+Log Format:
+[2025-10-29 12:07:00] sendWhatsAppInvoiceDirectLink invoiceId=123 mobile=9156602715 name=John Doe date=29-Oct-2025
+[2025-10-29 12:07:01] sendWhatsAppInvoiceDirectLink result: http=200 error=none
+
+================================================================================
+BACKWARD COMPATIBILITY:
+================================================================================
+
+✓ Old function calls still work
+✓ System auto-fetches missing data
+✓ No need to update existing code
+✓ New parameters are optional
+
+Example - This still works:
+sendWhatsAppInvoiceDirectLink('9156602715', 123);
+
+System will automatically fetch name and date from database.
+
+================================================================================
+FILES MODIFIED:
+================================================================================
+
+1. /ITPL/admin/whatsapp_functions.php
+   - Updated sendWhatsAppInvoiceDirectLink()
+   - Updated sendWhatsAppInvoiceLink()
+   - Added automatic data fetching
+   - Changed API endpoint
+   - Updated message format
+
+2. /ITPL/admin/test_new_invoice_api.php (NEW)
+   - Complete test interface
+   - Shows API format
+   - Allows testing
+
+3. /ITPL/admin/API_UPDATE_SUMMARY.txt (THIS FILE)
+   - Complete documentation
+
+================================================================================
+SECURITY:
+================================================================================
+
+✓ Invoice links use encrypted tokens (HMAC SHA-256)
+✓ Real invoice ID never exposed in URL
+✓ Tokens cannot be guessed or manipulated
+✓ All API calls are logged
+✓ Customer data fetched securely from database
+
+================================================================================
+TROUBLESHOOTING:
+================================================================================
+
+Issue: Message not sending
+Solution: Check mobile number format (10 digits, system adds +91)
+
+Issue: Wrong customer name
+Solution: Update customer_master table with correct name
+
+Issue: Wrong date
+Solution: Check invoice.adddate field in database
+
+Issue: Link not working
+Solution: Verify token encryption is working (test with test_new_invoice_api.php)
+
+Check Logs:
+/ITPL/admin/logs/whatsapp_send.log
+
+================================================================================
+QUICK START:
+================================================================================
+
+1. Test the new API:
+   Open: http://yoursite.com/ITPL/admin/test_new_invoice_api.php
+   Click: "Send Test Message"
+   Verify: Check your WhatsApp
+
+2. Send real invoices:
+   Open: http://yoursite.com/ITPL/admin/send_invoice_link.php
+   Click: "Send Link" for any invoice
+   Done!
+
+================================================================================
+SUPPORT:
+================================================================================
+
+For issues:
+- Check logs: /ITPL/admin/logs/whatsapp_send.log
+- Test page: /ITPL/admin/test_new_invoice_api.php
+- Contact: +91 7798001238
+
+================================================================================
+STATUS: ✅ UPDATED AND READY TO USE
+================================================================================
+
+All functions updated with new API endpoint.
+System automatically fetches customer name and invoice date.
+No manual configuration needed - just send invoices!
+
+================================================================================

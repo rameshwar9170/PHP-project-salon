@@ -1,0 +1,130 @@
+========================================
+QUICK FIX: Invoice Links Not Working on Live Server
+========================================
+
+PROBLEM: http://localhost/ITPL/public_invoice.php?t=OTU0LtA1cLbx7tBl works locally but not on live server
+
+MOST LIKELY CAUSE: Base URL configuration
+
+========================================
+SOLUTION 1: Update Base URL (Recommended)
+========================================
+
+1. Open: admin/whatsapp_functions.php
+
+2. Find the function wf_base_url() (around line 39)
+
+3. Add this line at the very top of the function:
+   
+   return 'https://yourdomain.com/ITPL';  // Change to YOUR domain!
+
+4. Full example:
+
+   function wf_base_url() {
+       // CHANGE THIS TO YOUR LIVE DOMAIN
+       return 'https://yourdomain.com/ITPL';
+       
+       // Rest of the code below...
+   }
+
+5. Save and upload to live server
+
+========================================
+SOLUTION 2: Define Constant (Alternative)
+========================================
+
+1. Open: admin/whatsapp_functions.php
+
+2. Add this at the TOP of the file (after <?php):
+
+   // Live server URL
+   define('WF_PUBLIC_BASE_URL', 'https://yourdomain.com/ITPL');
+
+3. Save and upload
+
+========================================
+SOLUTION 3: Debug First
+========================================
+
+1. Upload debug_invoice_link.php to your live server
+
+2. Visit: https://yourdomain.com/ITPL/debug_invoice_link.php
+
+3. Check what it shows:
+   - Are files found? ✅
+   - Are functions loaded? ✅
+   - Does token decode? ✅
+   - Is database connected? ✅
+
+4. Use the test links it generates
+
+========================================
+COMMON ISSUES & FIXES
+========================================
+
+Issue: "Invalid or Expired Link"
+Fix: Token secret might be different. Check wf_token_secret() returns same value.
+
+Issue: Blank page
+Fix: Enable error display in public_invoice.php:
+     error_reporting(E_ALL);
+     ini_set('display_errors', 1);
+
+Issue: "File not found"
+Fix: Check file paths. ITPL might be in different location on live server.
+
+Issue: Database error
+Fix: Update db/db.php with live server database credentials.
+
+========================================
+TESTING STEPS
+========================================
+
+1. Upload debug_invoice_link.php to live server
+
+2. Visit it in browser
+
+3. Look at "Recent Invoices" section
+
+4. Click the generated test links
+
+5. If they work, use those token formats for WhatsApp
+
+========================================
+EXAMPLE: Your Domain Setup
+========================================
+
+If your live site is: https://example.com/
+
+Option A: ITPL in root
+- Files at: /public_html/public_invoice.php
+- Base URL: https://example.com
+- Update: return 'https://example.com';
+
+Option B: ITPL in subfolder
+- Files at: /public_html/ITPL/public_invoice.php
+- Base URL: https://example.com/ITPL
+- Update: return 'https://example.com/ITPL';
+
+========================================
+IMMEDIATE ACTION
+========================================
+
+1. Open admin/whatsapp_functions.php
+
+2. Find: function wf_base_url()
+
+3. Change the return value to your live domain
+
+4. Upload and test
+
+========================================
+NEED MORE HELP?
+========================================
+
+1. Run debug_invoice_link.php on live server
+2. Screenshot the results
+3. Check server error logs
+4. Read LIVE_SERVER_SETUP.md for detailed guide
+
+========================================
